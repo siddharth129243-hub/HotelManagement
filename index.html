@@ -1,0 +1,1202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ICON 5 Star Hotel - Luxury Experience</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1a365d;
+            --secondary: #d4af37;
+            --accent: #2d3748;
+            --light-bg: #f8f9fa;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--light-bg);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .logo {
+            font-weight: bold;
+            font-size: 2.5rem;
+            color: var(--secondary);
+            background: var(--primary);
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .hotel-name {
+            color: var(--primary);
+            font-weight: 700;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
+        }
+        
+        .page {
+            display: none;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        
+        .active-page {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .room-card, .food-card {
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: none;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            height: 100%;
+        }
+        
+        .room-card:hover, .food-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .rating {
+            color: var(--secondary);
+        }
+        
+        .btn-primary {
+            background-color: var(--primary);
+            border-color: var(--primary);
+        }
+        
+        .btn-primary:hover {
+            background-color: #2d4a7c;
+            border-color: #2d4a7c;
+        }
+        
+        .btn-gold {
+            background-color: var(--secondary);
+            color: #000;
+            font-weight: 600;
+        }
+        
+        .btn-gold:hover {
+            background-color: #e6c158;
+        }
+        
+        .section-title {
+            color: var(--primary);
+            border-bottom: 2px solid var(--secondary);
+            padding-bottom: 10px;
+            margin-bottom: 25px;
+        }
+        
+        .nav-pills .nav-link.active {
+            background-color: var(--primary);
+        }
+        
+        .nav-pills .nav-link {
+            color: var(--primary);
+        }
+        
+        .admin-panel, .user-panel {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .current-date {
+            background-color: var(--primary);
+            color: white;
+            padding: 10px;
+            border-radius: 5px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .confirmation-box {
+            background: linear-gradient(135deg, var(--primary), #2d4a7c);
+            color: white;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .booking-id {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--secondary);
+            background-color: rgba(0, 0, 0, 0.2);
+            padding: 10px 20px;
+            border-radius: 5px;
+            display: inline-block;
+            margin: 15px 0;
+        }
+        
+        .room-gallery img {
+            border-radius: 10px;
+            transition: transform 0.3s;
+        }
+        
+        .room-gallery img:hover {
+            transform: scale(1.03);
+        }
+        
+        .menu-category {
+            background-color: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .menu-item {
+            border-bottom: 1px solid #eee;
+            padding: 15px 0;
+        }
+        
+        .menu-item:last-child {
+            border-bottom: none;
+        }
+        
+        .hero-section {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1566073771259-6a8506099945?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+        
+        .footer {
+            margin-top: auto;
+            background-color: var(--primary);
+            color: white;
+            padding: 30px 0;
+        }
+        
+        .navigation {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 15px 0;
+            margin-bottom: 30px;
+        }
+        
+        .nav-btn {
+            margin: 0 5px;
+            border-radius: 20px;
+        }
+        
+        .user-type-btn {
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            margin: 10px;
+            border-radius: 10px;
+        }
+        
+        .welcome-container {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        .feature-icon {
+            font-size: 3rem;
+            color: var(--secondary);
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header class="bg-white shadow-sm py-3">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-2 text-center">
+                    <div class="logo">i5</div>
+                </div>
+                <div class="col-md-8 text-center">
+                    <h1 class="hotel-name">ICON 5 Star HOTEL</h1>
+                    <p class="text-muted">Luxury Redefined</p>
+                </div>
+                <div class="col-md-2 text-end">
+                    <button class="btn btn-outline-primary" onclick="showPage('welcome')">
+                        <i class="fas fa-home me-1"></i> Home
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Current Date Display -->
+    <div class="container mt-3">
+        <div class="current-date">
+            <i class="fas fa-calendar-alt me-2"></i>
+            <span id="current-date-time"></span>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <div class="navigation">
+        <div class="container">
+            <div class="d-flex flex-wrap justify-content-center">
+                <button class="btn btn-outline-primary nav-btn" onclick="showPage('welcome')">
+                    <i class="fas fa-home me-1"></i> Home
+                </button>
+                <button class="btn btn-outline-primary nav-btn" onclick="showPage('rooms')">
+                    <i class="fas fa-bed me-1"></i> Rooms & Suites
+                </button>
+                <button class="btn btn-outline-primary nav-btn" onclick="showPage('gallery')">
+                    <i class="fas fa-images me-1"></i> Gallery
+                </button>
+                <button class="btn btn-outline-primary nav-btn" onclick="showPage('dining')">
+                    <i class="fas fa-utensils me-1"></i> Dining
+                </button>
+                <button class="btn btn-outline-primary nav-btn" onclick="showPage('booking')">
+                    <i class="fas fa-calendar-check me-1"></i> Book Now
+                </button>
+                <button class="btn btn-outline-primary nav-btn" onclick="showPage('foodOrder')">
+                    <i class="fas fa-concierge-bell me-1"></i> Order Food
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container my-5 flex-grow-1">
+        <!-- Welcome Page -->
+        <div id="welcome" class="page active-page">
+            <div class="hero-section">
+                <h1 class="display-4">Welcome to ICON 5 Star Hotel</h1>
+                <p class="lead">Experience luxury, comfort, and exceptional service</p>
+                <button class="btn btn-gold btn-lg mt-3" onclick="showPage('userTypeSelection')">Get Started</button>
+            </div>
+            
+            <div class="row mt-5">
+                <div class="col-md-4 text-center mb-4">
+                    <div class="feature-icon">
+                        <i class="fas fa-bed"></i>
+                    </div>
+                    <h4>Luxury Rooms</h4>
+                    <p>Elegantly designed rooms with premium amenities for a comfortable stay.</p>
+                </div>
+                <div class="col-md-4 text-center mb-4">
+                    <div class="feature-icon">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <h4>Fine Dining</h4>
+                    <p>Exquisite culinary experiences with a variety of cuisines to choose from.</p>
+                </div>
+                <div class="col-md-4 text-center mb-4">
+                    <div class="feature-icon">
+                        <i class="fas fa-spa"></i>
+                    </div>
+                    <h4>Premium Services</h4>
+                    <p>World-class amenities and services to make your stay memorable.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- User Type Selection Page -->
+        <div id="userTypeSelection" class="page">
+            <div class="welcome-container">
+                <h2 class="section-title">How would you like to proceed?</h2>
+                <p class="lead mb-5">Please select your role to continue</p>
+                
+                <div class="d-flex flex-column flex-md-row justify-content-center">
+                    <button class="btn btn-primary user-type-btn" onclick="showPage('userLogin')">
+                        <i class="fas fa-user me-2"></i> Continue as Guest
+                    </button>
+                    <button class="btn btn-gold user-type-btn" onclick="showPage('adminLogin')">
+                        <i class="fas fa-user-shield me-2"></i> Admin Login
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- User Login Page -->
+        <div id="userLogin" class="page">
+            <div class="row justify-content-center">
+                <div class="col-md-6">
+                    <div class="user-panel">
+                        <h2 class="section-title text-center">Guest Login</h2>
+                        <form id="userLoginForm">
+                            <div class="mb-3">
+                                <label for="userEmail" class="form-label">Email Address</label>
+                                <input type="email" class="form-control" id="userEmail" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="userPassword" class="form-label">Password</label>
+                                <input type="password" class="form-control" id="userPassword" required>
+                            </div>
+                            <div class="d-grid">
+                                <button type="submit" class="btn btn-primary">Login</button>
+                            </div>
+                            <div class="text-center mt-3">
+                                <p>Don't have an account? <a href="#" onclick="showPage('userRegister')">Register here</a></p>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- User Registration Page -->
+        <div id="userRegister" class="page">
+            <div class="row justify-content-center">
+                <div class="col-md-8">
+                    <div class="user-panel">
+                        <h2 class="section-title text-center">Create Account</h2>
+                        <form id="userRegisterForm">
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="regFirstName" class="form-label">First Name</label>
+                                    <input type="text" class="form-control" id="regFirstName" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="regLastName" class="form-label">Last Name</label>
+                                    <input type="text" class="form-control" id="regLastName" required>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="regEmail" class="form-label">Email Address</label>
+                                <input type="email" class="form-control" id="regEmail" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="regPhone" class="form-label">Phone Number</label>
+                                <input type="tel" class="form-control" id="regPhone" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="regPassword" class="form-label">Password</label>
+                                <input type="password" class="form-control" id="regPassword" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="regConfirmPassword" class="form-label">Confirm Password</label>
+                                <input type="password" class="form-control" id="regConfirmPassword" required>
+                            </div>
+                            <div class="d-grid">
+                                <button type="submit" class="btn btn-primary">Create Account</button>
+                            </div>
+                            <div class="text-center mt-3">
+                                <p>Already have an account? <a href="#" onclick="showPage('userLogin')">Login here</a></p>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Admin Login Page -->
+        <div id="adminLogin" class="page">
+            <div class="row justify-content-center">
+                <div class="col-md-6">
+                    <div class="admin-panel">
+                        <h2 class="section-title text-center">Admin Login</h2>
+                        <form id="adminLoginForm">
+                            <div class="mb-3">
+                                <label for="adminEmail" class="form-label">Admin Email</label>
+                                <input type="email" class="form-control" id="adminEmail" value="admin@iconhotel.com" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="adminPassword" class="form-label">Password</label>
+                                <input type="password" class="form-control" id="adminPassword" value="admin123" required>
+                            </div>
+                            <div class="d-grid">
+                                <button type="submit" class="btn btn-primary">Login as Admin</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Rooms Page -->
+        <div id="rooms" class="page">
+            <h2 class="section-title">Our Rooms & Suites</h2>
+            <p class="lead mb-4">Experience luxury and comfort in our carefully designed accommodations</p>
+            
+            <div class="row">
+                <!-- Room 1 -->
+                <div class="col-md-4 mb-4">
+                    <div class="card room-card">
+                        <img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" class="card-img-top" alt="Standard Room">
+                        <div class="card-body">
+                            <h5 class="card-title">Standard Room</h5>
+                            <p class="card-text">Comfortable room with essential amenities, perfect for budget travelers.</p>
+                            <p><strong>₹4,500 per night</strong></p>
+                            <div class="rating mb-2">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                                <span class="ms-1">4.0</span>
+                            </div>
+                            <p class="text-success"><i class="fas fa-bed"></i> 5 rooms available</p>
+                            <div class="d-grid">
+                                <button class="btn btn-primary" onclick="selectRoom('Standard Room', 4500)">Book Now</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Room 2 -->
+                <div class="col-md-4 mb-4">
+                    <div class="card room-card">
+                        <img src="https://images.unsplash.com/photo-1566665797739-1674de7a421a?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" class="card-img-top" alt="Deluxe Room">
+                        <div class="card-body">
+                            <h5 class="card-title">Deluxe Room</h5>
+                            <p class="card-text">Spacious room with premium amenities and beautiful city views.</p>
+                            <p><strong>₹7,500 per night</strong></p>
+                            <div class="rating mb-2">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                                <span class="ms-1">4.5</span>
+                            </div>
+                            <p class="text-success"><i class="fas fa-bed"></i> 3 rooms available</p>
+                            <div class="d-grid">
+                                <button class="btn btn-primary" onclick="selectRoom('Deluxe Room', 7500)">Book Now</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Room 3 -->
+                <div class="col-md-4 mb-4">
+                    <div class="card room-card">
+                        <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" class="card-img-top" alt="Executive Suite">
+                        <div class="card-body">
+                            <h5 class="card-title">Executive Suite</h5>
+                            <p class="card-text">Luxurious suite with separate living area and premium services.</p>
+                            <p><strong>₹12,000 per night</strong></p>
+                            <div class="rating mb-2">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <span class="ms-1">5.0</span>
+                            </div>
+                            <p class="text-success"><i class="fas fa-bed"></i> 2 rooms available</p>
+                            <div class="d-grid">
+                                <button class="btn btn-primary" onclick="selectRoom('Executive Suite', 12000)">Book Now</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Additional Rooms -->
+                <div class="col-md-4 mb-4">
+                    <div class="card room-card">
+                        <img src="https://images.unsplash.com/photo-1584132967334-10e028bd69f7?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" class="card-img-top" alt="Family Suite">
+                        <div class="card-body">
+                            <h5 class="card-title">Family Suite</h5>
+                            <p class="card-text">Spacious suite with multiple bedrooms, perfect for families.</p>
+                            <p><strong>₹15,000 per night</strong></p>
+                            <div class="rating mb-2">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                                <span class="ms-1">4.7</span>
+                            </div>
+                            <p class="text-success"><i class="fas fa-bed"></i> 2 rooms available</p>
+                            <div class="d-grid">
+                                <button class="btn btn-primary" onclick="selectRoom('Family Suite', 15000)">Book Now</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-4 mb-4">
+                    <div class="card room-card">
+                        <img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" class="card-img-top" alt="Presidential Suite">
+                        <div class="card-body">
+                            <h5 class="card-title">Presidential Suite</h5>
+                            <p class="card-text">Ultimate luxury with premium amenities and personalized services.</p>
+                            <p><strong>₹25,000 per night</strong></p>
+                            <div class="rating mb-2">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <span class="ms-1">5.0</span>
+                            </div>
+                            <p class="text-success"><i class="fas fa-bed"></i> 1 room available</p>
+                            <div class="d-grid">
+                                <button class="btn btn-primary" onclick="selectRoom('Presidential Suite', 25000)">Book Now</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Gallery Page -->
+        <div id="gallery" class="page">
+            <h2 class="section-title">Hotel Gallery</h2>
+            <p class="lead mb-4">Take a visual tour of our luxurious accommodations and amenities</p>
+            
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h4>Standard Room</h4>
+                    <div class="room-gallery">
+                        <img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" class="img-fluid mb-2" alt="Standard Room">
+                        <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" class="img-fluid mb-2" alt="Standard Room Bathroom">
+                        <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" class="img-fluid" alt="Standard Room View">
+                    </div>
+                </div>
+                
+                <div class="col-md-4 mb-4">
+                    <h4>Deluxe Room</h4>
+                    <div class="room-gallery">
+                        <img src="https://images.unsplash.com/photo-1566665797739-1674de7a421a?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" class="img-fluid mb-2" alt="Deluxe Room">
+                        <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" class="img-fluid mb-2" alt="Deluxe Bathroom">
+                        <img src="https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" class="img-fluid" alt="Deluxe Room View">
+                    </div>
+                </div>
+                
+                <div class="col-md-4 mb-4">
+                    <h4>Executive Suite</h4>
+                    <div class="room-gallery">
+                        <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" class="img-fluid mb-2" alt="Executive Suite">
+                        <img src="https://images.unsplash.com/photo-1560448204-603b3fc33ddc?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" class="img-fluid mb-2" alt="Executive Bathroom">
+                        <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" class="img-fluid" alt="Executive Living Area">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dining Page -->
+        <div id="dining" class="page">
+            <h2 class="section-title">Dining Experience</h2>
+            <p class="lead mb-4">Savor exquisite culinary creations from our world-class chefs</p>
+            
+            <div class="menu-category">
+                <h3 class="text-primary mb-4"><i class="fas fa-utensils me-2"></i> Indian Cuisine</h3>
+                
+                <div class="menu-item">
+                    <div class="d-flex justify-content-between">
+                        <h5>Butter Chicken</h5>
+                        <span class="text-primary fw-bold">₹650</span>
+                    </div>
+                    <p class="text-muted">Tender chicken in a rich tomato and butter sauce</p>
+                    <div class="rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                        <span class="ms-1">4.5</span>
+                    </div>
+                </div>
+                
+                <div class="menu-item">
+                    <div class="d-flex justify-content-between">
+                        <h5>Biryani</h5>
+                        <span class="text-primary fw-bold">₹550</span>
+                    </div>
+                    <p class="text-muted">Fragrant rice dish with spices and your choice of protein</p>
+                    <div class="rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <span class="ms-1">5.0</span>
+                    </div>
+                </div>
+                
+                <div class="menu-item">
+                    <div class="d-flex justify-content-between">
+                        <h5>Paneer Tikka</h5>
+                        <span class="text-primary fw-bold">₹450</span>
+                    </div>
+                    <p class="text-muted">Grilled cottage cheese with spices and herbs</p>
+                    <div class="rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="far fa-star"></i>
+                        <span class="ms-1">4.0</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="menu-category">
+                <h3 class="text-primary mb-4"><i class="fas fa-utensils me-2"></i> Chinese Cuisine</h3>
+                
+                <div class="menu-item">
+                    <div class="d-flex justify-content-between">
+                        <h5>Kung Pao Chicken</h5>
+                        <span class="text-primary fw-bold">₹600</span>
+                    </div>
+                    <p class="text-muted">Spicy stir-fried chicken with peanuts and vegetables</p>
+                    <div class="rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                        <span class="ms-1">4.5</span>
+                    </div>
+                </div>
+                
+                <div class="menu-item">
+                    <div class="d-flex justify-content-between">
+                        <h5>Dim Sum Platter</h5>
+                        <span class="text-primary fw-bold">₹750</span>
+                    </div>
+                    <p class="text-muted">Assorted steamed dumplings with dipping sauces</p>
+                    <div class="rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <span class="ms-1">5.0</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="menu-category">
+                <h3 class="text-primary mb-4"><i class="fas fa-utensils me-2"></i> Continental Cuisine</h3>
+                
+                <div class="menu-item">
+                    <div class="d-flex justify-content-between">
+                        <h5>Grilled Salmon</h5>
+                        <span class="text-primary fw-bold">₹1200</span>
+                    </div>
+                    <p class="text-muted">Fresh salmon with lemon butter sauce and seasonal vegetables</p>
+                    <div class="rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <span class="ms-1">5.0</span>
+                    </div>
+                </div>
+                
+                <div class="menu-item">
+                    <div class="d-flex justify-content-between">
+                        <h5>Beef Steak</h5>
+                        <span class="text-primary fw-bold">₹1500</span>
+                    </div>
+                    <p class="text-muted">Premium cut of beef cooked to perfection with red wine sauce</p>
+                    <div class="rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                        <span class="ms-1">4.7</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-4">
+                <button class="btn btn-primary btn-lg" onclick="showPage('foodOrder')">
+                    <i class="fas fa-concierge-bell me-2"></i> Order Food Now
+                </button>
+            </div>
+        </div>
+
+        <!-- Booking Page -->
+        <div id="booking" class="page">
+            <h2 class="section-title">Book Your Stay</h2>
+            
+            <div class="row">
+                <div class="col-md-8">
+                    <div class="user-panel">
+                        <form id="bookingForm">
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="checkIn" class="form-label">Check-in Date</label>
+                                    <input type="date" class="form-control" id="checkIn" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="checkOut" class="form-label">Check-out Date</label>
+                                    <input type="date" class="form-control" id="checkOut" required>
+                                </div>
+                            </div>
+                            
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="guests" class="form-label">Number of Guests</label>
+                                    <select class="form-select" id="guests" required>
+                                        <option value="1">1 Guest</option>
+                                        <option value="2" selected>2 Guests</option>
+                                        <option value="3">3 Guests</option>
+                                        <option value="4">4 Guests</option>
+                                        <option value="5">5 Guests</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="roomType" class="form-label">Room Type</label>
+                                    <select class="form-select" id="roomType" required>
+                                        <option value="">Select Room Type</option>
+                                        <option value="Standard Room">Standard Room - ₹4,500/night</option>
+                                        <option value="Deluxe Room">Deluxe Room - ₹7,500/night</option>
+                                        <option value="Executive Suite">Executive Suite - ₹12,000/night</option>
+                                        <option value="Family Suite">Family Suite - ₹15,000/night</option>
+                                        <option value="Presidential Suite">Presidential Suite - ₹25,000/night</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="specialRequests" class="form-label">Special Requests</label>
+                                <textarea class="form-control" id="specialRequests" rows="3"></textarea>
+                            </div>
+                            
+                            <div class="d-grid">
+                                <button type="submit" class="btn btn-primary btn-lg">Proceed to Payment</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                
+                <div class="col-md-4">
+                    <div class="card">
+                        <div class="card-header bg-primary text-white">
+                            <h5 class="mb-0">Booking Summary</h5>
+                        </div>
+                        <div class="card-body">
+                            <p><strong>Check-in:</strong> <span id="summaryCheckIn">-</span></p>
+                            <p><strong>Check-out:</strong> <span id="summaryCheckOut">-</span></p>
+                            <p><strong>Guests:</strong> <span id="summaryGuests">-</span></p>
+                            <p><strong>Room Type:</strong> <span id="summaryRoomType">-</span></p>
+                            <p><strong>Nights:</strong> <span id="summaryNights">0</span></p>
+                            <hr>
+                            <h5>Total: ₹<span id="summaryTotal">0</span></h5>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Food Order Page -->
+        <div id="foodOrder" class="page">
+            <h2 class="section-title">Order Food</h2>
+            
+            <div class="user-panel">
+                <form id="foodOrderForm">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="orderType" class="form-label">Order Type</label>
+                            <select class="form-select" id="orderType" required>
+                                <option value="">Select Order Type</option>
+                                <option value="room">Room Delivery</option>
+                                <option value="table">Table Delivery</option>
+                                <option value="takeaway">Takeaway</option>
+                            </select>
+                        </div>
+                        
+                        <div class="col-md-6 mb-3" id="roomNumberField" style="display: none;">
+                            <label for="roomNumber" class="form-label">Room Number</label>
+                            <input type="text" class="form-control" id="roomNumber">
+                        </div>
+                        
+                        <div class="col-md-6 mb-3" id="tableNumberField" style="display: none;">
+                            <label for="tableNumber" class="form-label">Table Number</label>
+                            <input type="text" class="form-control" id="tableNumber">
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="deliveryTime" class="form-label">Preferred Delivery Time</label>
+                        <input type="datetime-local" class="form-control" id="deliveryTime" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Select Items</label>
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="checkbox" value="650" id="butterChicken">
+                            <label class="form-check-label" for="butterChicken">
+                                Butter Chicken - ₹650
+                            </label>
+                        </div>
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="checkbox" value="550" id="biryani">
+                            <label class="form-check-label" for="biryani">
+                                Biryani - ₹550
+                            </label>
+                        </div>
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="checkbox" value="450" id="paneerTikka">
+                            <label class="form-check-label" for="paneerTikka">
+                                Paneer Tikka - ₹450
+                            </label>
+                        </div>
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="checkbox" value="600" id="kungPao">
+                            <label class="form-check-label" for="kungPao">
+                                Kung Pao Chicken - ₹600
+                            </label>
+                        </div>
+                        <div class="form-check mb-2">
+                            <input class="form-check-input" type="checkbox" value="750" id="dimSum">
+                            <label class="form-check-label" for="dimSum">
+                                Dim Sum Platter - ₹750
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="specialInstructions" class="form-label">Special Instructions</label>
+                        <textarea class="form-control" id="specialInstructions" rows="3"></textarea>
+                    </div>
+                    
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-primary btn-lg">Place Order</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Admin Dashboard -->
+        <div id="adminDashboard" class="page">
+            <div class="admin-panel">
+                <h2 class="section-title">Admin Dashboard</h2>
+                
+                <div class="row mb-4">
+                    <div class="col-md-3 mb-3">
+                        <div class="card text-white bg-primary">
+                            <div class="card-body">
+                                <h5 class="card-title">Total Bookings</h5>
+                                <h2 class="card-text">42</h2>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <div class="card text-white bg-success">
+                            <div class="card-body">
+                                <h5 class="card-title">Available Rooms</h5>
+                                <h2 class="card-text">10</h2>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <div class="card text-white bg-warning">
+                            <div class="card-body">
+                                <h5 class="card-title">Pending Orders</h5>
+                                <h2 class="card-text">7</h2>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <div class="card text-white bg-info">
+                            <div class="card-body">
+                                <h5 class="card-title">Today's Revenue</h5>
+                                <h2 class="card-text">₹85,400</h2>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="row">
+                    <div class="col-md-6">
+                        <h4>Recent Bookings</h4>
+                        <div class="table-responsive">
+                            <table class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>Booking ID</th>
+                                        <th>Guest Name</th>
+                                        <th>Room Type</th>
+                                        <th>Check-in</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>BKG-0012</td>
+                                        <td>Rajesh Kumar</td>
+                                        <td>Executive Suite</td>
+                                        <td>15 Jun 2023</td>
+                                        <td><span class="badge bg-success">Confirmed</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>BKG-0011</td>
+                                        <td>Priya Sharma</td>
+                                        <td>Deluxe Room</td>
+                                        <td>14 Jun 2023</td>
+                                        <td><span class="badge bg-warning">Pending</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>BKG-0010</td>
+                                        <td>Anil Patel</td>
+                                        <td>Standard Room</td>
+                                        <td>12 Jun 2023</td>
+                                        <td><span class="badge bg-success">Confirmed</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-6">
+                        <h4>Room Availability</h4>
+                        <div class="table-responsive">
+                            <table class="table table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>Room Type</th>
+                                        <th>Total Rooms</th>
+                                        <th>Available</th>
+                                        <th>Occupied</th>
+                                        <th>Maintenance</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Standard Room</td>
+                                        <td>15</td>
+                                        <td>5</td>
+                                        <td>9</td>
+                                        <td>1</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Deluxe Room</td>
+                                        <td>10</td>
+                                        <td>3</td>
+                                        <td>6</td>
+                                        <td>1</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Executive Suite</td>
+                                        <td>5</td>
+                                        <td>2</td>
+                                        <td>3</td>
+                                        <td>0</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-4">
+                    <button class="btn btn-secondary" onclick="showPage('welcome')">Logout</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Confirmation Page -->
+        <div id="confirmation" class="page">
+            <div class="confirmation-box">
+                <h1><i class="fas fa-check-circle"></i> Booking Confirmed!</h1>
+                <p class="lead">Thank you for choosing ICON 5 Star Hotel</p>
+                <div class="booking-id" id="confirmedBookingId">BKG-0043</div>
+                <p>Your booking has been successfully confirmed. We look forward to serving you!</p>
+                <p>An email confirmation has been sent to your registered email address.</p>
+                <button class="btn btn-light mt-3" onclick="showPage('welcome')">Back to Home</button>
+            </div>
+        </div>
+
+        <!-- Food Order Confirmation -->
+        <div id="foodConfirmation" class="page">
+            <div class="confirmation-box">
+                <h1><i class="fas fa-check-circle"></i> Order Confirmed!</h1>
+                <p class="lead">Your food order has been placed successfully</p>
+                <div class="booking-id" id="confirmedOrderId">FOD-0078</div>
+                <p>Your order will be delivered at the specified time.</p>
+                <p>Thank you for choosing ICON 5 Star Hotel dining services!</p>
+                <button class="btn btn-light mt-3" onclick="showPage('welcome')">Back to Home</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <h5>ICON 5 Star HOTEL</h5>
+                    <p>Experience luxury like never before. Our commitment is to provide exceptional service and unforgettable experiences.</p>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <h5>Contact Us</h5>
+                    <p><i class="fas fa-map-marker-alt me-2"></i> 123 Luxury Avenue, Mumbai, India</p>
+                    <p><i class="fas fa-phone me-2"></i> +91 22 1234 5678</p>
+                    <p><i class="fas fa-envelope me-2"></i> info@icon5starhotel.com</p>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <h5>Follow Us</h5>
+                    <div class="d-flex">
+                        <a href="#" class="text-white me-3"><i class="fab fa-facebook-f fa-lg"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fab fa-twitter fa-lg"></i></a>
+                        <a href="#" class="text-white me-3"><i class="fab fa-instagram fa-lg"></i></a>
+                        <a href="#" class="text-white"><i class="fab fa-linkedin-in fa-lg"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="my-3">
+            <div class="text-center">
+                <p>&copy; 2023 ICON 5 Star HOTEL. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Update current date and time
+        function updateDateTime() {
+            const now = new Date();
+            const options = { 
+                weekday: 'long', 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit'
+            };
+            document.getElementById('current-date-time').textContent = now.toLocaleDateString('en-IN', options);
+        }
+        
+        setInterval(updateDateTime, 1000);
+        updateDateTime();
+        
+        // Page navigation
+        function showPage(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active-page');
+            });
+            
+            // Show selected page
+            document.getElementById(pageId).classList.add('active-page');
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+        
+        // Handle user login
+        document.getElementById('userLoginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Login successful! Welcome back.');
+            showPage('rooms');
+        });
+        
+        // Handle admin login
+        document.getElementById('adminLoginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = document.getElementById('adminEmail').value;
+            const password = document.getElementById('adminPassword').value;
+            
+            if (email === 'admin@iconhotel.com' && password === 'admin123') {
+                showPage('adminDashboard');
+                alert('Admin login successful!');
+            } else {
+                alert('Invalid admin credentials!');
+            }
+        });
+        
+        // Handle user registration
+        document.getElementById('userRegisterForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Registration successful! You can now login.');
+            showPage('userLogin');
+        });
+        
+        // Handle room selection from rooms page
+        function selectRoom(roomType, price) {
+            document.getElementById('roomType').value = roomType;
+            showPage('booking');
+        }
+        
+        // Handle booking form
+        document.getElementById('bookingForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Generate random booking ID
+            const bookingId = 'BKG-' + Math.floor(1000 + Math.random() * 9000);
+            document.getElementById('confirmedBookingId').textContent = bookingId;
+            
+            showPage('confirmation');
+        });
+        
+        // Handle food order form
+        document.getElementById('foodOrderForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Generate random order ID
+            const orderId = 'FOD-' + Math.floor(1000 + Math.random() * 9000);
+            document.getElementById('confirmedOrderId').textContent = orderId;
+            
+            showPage('foodConfirmation');
+        });
+        
+        // Show/hide room/table number fields based on order type
+        document.getElementById('orderType').addEventListener('change', function() {
+            const orderType = this.value;
+            document.getElementById('roomNumberField').style.display = orderType === 'room' ? 'block' : 'none';
+            document.getElementById('tableNumberField').style.display = orderType === 'table' ? 'block' : 'none';
+        });
+        
+        // Update booking summary in real-time
+        document.getElementById('checkIn').addEventListener('change', updateBookingSummary);
+        document.getElementById('checkOut').addEventListener('change', updateBookingSummary);
+        document.getElementById('guests').addEventListener('change', updateBookingSummary);
+        document.getElementById('roomType').addEventListener('change', updateBookingSummary);
+        
+        function updateBookingSummary() {
+            const checkIn = document.getElementById('checkIn').value;
+            const checkOut = document.getElementById('checkOut').value;
+            const guests = document.getElementById('guests').value;
+            const roomType = document.getElementById('roomType').value;
+            
+            document.getElementById('summaryCheckIn').textContent = checkIn || '-';
+            document.getElementById('summaryCheckOut').textContent = checkOut || '-';
+            document.getElementById('summaryGuests').textContent = guests || '-';
+            document.getElementById('summaryRoomType').textContent = roomType || '-';
+            
+            // Calculate nights and total
+            if (checkIn && checkOut) {
+                const checkInDate = new Date(checkIn);
+                const checkOutDate = new Date(checkOut);
+                const timeDiff = checkOutDate.getTime() - checkInDate.getTime();
+                const nights = Math.ceil(timeDiff / (1000 * 3600 * 24));
+                
+                document.getElementById('summaryNights').textContent = nights;
+                
+                // Calculate total based on room type
+                let pricePerNight = 0;
+                if (roomType.includes('Standard')) pricePerNight = 4500;
+                else if (roomType.includes('Deluxe')) pricePerNight = 7500;
+                else if (roomType.includes('Executive')) pricePerNight = 12000;
+                else if (roomType.includes('Family')) pricePerNight = 15000;
+                else if (roomType.includes('Presidential')) pricePerNight = 25000;
+                
+                document.getElementById('summaryTotal').textContent = nights * pricePerNight;
+            }
+        }
+    </script>
+</body>
+</html>
